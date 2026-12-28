@@ -6,8 +6,11 @@ A CUPS driver for the NEC **MultiImpact 700XX** dot-matrix printer. NEC ships no
 this machine, so this is a CUPS filter that builds 201PL (PC-PR201 family) control codes directly.
 You print from the ordinary print dialog of any app.
 
-**The current release is [v4.0](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases/tag/v4.0)**
+**The current release is [v4.0.1](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases/tag/v4.0.1)**
 (signed and notarized packages are on the [Releases](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases) page).
+**v4.0 only ran on macOS 27 or later** — no deployment target was set, so the build machine's OS became the
+minimum. v4.0.1 fixes that (macOS 11+), but **printing has not been verified on hardware with this build**
+(the test machine still runs 4.0-beta2).
 **It prints from iPhone / iPad and driverless Macs too**: it can run the printer as an AirPrint service
 without a PPD, using a bundled Printer Application written with
 [PAPPL](https://www.msweet.org/pappl/) (paper sources and media names show up in Japanese). See
@@ -76,29 +79,29 @@ xcode-select --install
 
 ## Installing
 
-**Download `mi700-4.0.pkg` from
+**Download `mi700-4.0.1.pkg` from
 [Releases](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases/latest) and
 double-click it.** It is signed with a Developer ID and notarized by Apple, so there is no warning.
 
 To check the signature yourself:
 
 ```bash
-spctl -a -vvv -t install mi700-4.0.pkg
+spctl -a -vvv -t install mi700-4.0.1.pkg
 # "accepted / source=Notarized Developer ID" means it is fine
 ```
 
 If you cloned the repository, the bundled package works as is:
 
 ```bash
-sudo installer -pkg dist/mi700-4.0.pkg -target /
+sudo installer -pkg dist/mi700-4.0.1.pkg -target /
 ```
 
 To build it yourself — which is also what you do after editing `forms.conf`
 ([signing and notarization](docs/tools.en.md#signing-and-notarization-for-redistribution)):
 
 ```bash
-./driver/build-pkg.sh 4.0
-sudo installer -pkg build/mi700-4.0.pkg -target /
+./driver/build-pkg.sh 4.0.1
+sudo installer -pkg build/mi700-4.0.1.pkg -target /
 ```
 
 ## Adding the printer

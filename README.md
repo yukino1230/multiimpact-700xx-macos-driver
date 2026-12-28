@@ -9,13 +9,14 @@ NEC は本機の macOS 用ドライバを提供していないため、201PL（P
 > A CUPS driver for the NEC MultiImpact 700XX dot-matrix printer on macOS.
 > NEC ships no macOS driver for this printer; this one speaks 201PL (PC-PR201) directly.
 
-**現在の版は [v4.0](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases/tag/v4.0)**（署名・公証済みの pkg を [Releases](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases) で配布しています）。
+**現在の版は [v4.0.1](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases/tag/v4.0.1)**（署名・公証済みの pkg を [Releases](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases) で配布しています）。
+**v4.0 は macOS 27 以上でしか動きませんでした**（対象バージョンを指定しておらず、ビルドした Mac の OS が下限になっていた）。v4.0.1 で macOS 11 以降に直しましたが、**この修正版での実機印刷はまだ確認していません**（検証機は 4.0-beta2 のままのため）。
 **iPhone / iPad とドライバなしの Mac からも印刷できます。** PPD を使わずに AirPrint のプリンタとして
 常駐させる経路として、[PAPPL](https://www.msweet.org/pappl/) で書いたプリンタアプリケーション
 （給紙口や用紙名が日本語で出ます）を同梱しています。
 詳しくは「[PAPPL で作ったプリンタアプリケーション](docs/airprint.md#pappl-で作ったプリンタアプリケーション)」。
 
-> Current release: **v4.0**. It also prints from iPhone/iPad and driverless Macs by running the
+> Current release: **v4.0.1**. It also prints from iPhone/iPad and driverless Macs by running the
 > printer as an AirPrint (IPP Everywhere) service without a PPD, using a bundled PAPPL-based
 > Printer Application.
 
@@ -84,28 +85,28 @@ xcode-select --install
 ## インストール
 
 **[Releases](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases/latest) から
-`mi700-4.0.pkg` をダウンロードして、ダブルクリックするだけです。**
+`mi700-4.0.1.pkg` をダウンロードして、ダブルクリックするだけです。**
 Developer ID で署名し、Apple の公証も通してあるので、警告は出ません。
 
 確かめたい場合は、こうすると署名が見られます。
 
 ```bash
-spctl -a -vvv -t install mi700-4.0.pkg
+spctl -a -vvv -t install mi700-4.0.1.pkg
 # accepted / source=Notarized Developer ID と出れば正常です
 ```
 
 リポジトリを clone した場合は、同梱のパッケージをそのまま使えます。
 
 ```bash
-sudo installer -pkg dist/mi700-4.0.pkg -target /
+sudo installer -pkg dist/mi700-4.0.1.pkg -target /
 ```
 
 `forms.conf` を編集したときなど、自分でビルドする場合はこうです
 （[署名と公証](docs/tools.md#署名と公証配布する人向け)）。
 
 ```bash
-./driver/build-pkg.sh 4.0
-sudo installer -pkg build/mi700-4.0.pkg -target /
+./driver/build-pkg.sh 4.0.1
+sudo installer -pkg build/mi700-4.0.1.pkg -target /
 ```
 
 ## プリンタを追加する

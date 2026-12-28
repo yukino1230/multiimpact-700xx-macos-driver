@@ -3,7 +3,7 @@
 *[← README に戻る](../README.md)　/　English: [airprint.en.md](airprint.en.md)*
 
 AirPrint（IPP Everywhere）のプリンタとして常駐させると、**iPhone / iPad / ほかの Mac** から
-このプリンタに印刷できます。やり方は2つあり、どちらも v4.0 のパッケージに入っています。
+このプリンタに印刷できます。やり方は2つあり、どちらも v4.0.1 のパッケージに入っています。
 
 | | 中身 | 向いている場面 |
 |---|---|---|
@@ -49,7 +49,7 @@ driver/build-pappl.sh pappl-1.4.12
 # 配布用(ユニバーサル)にするときは先にこちら。30〜60分かかるが1回で済む
 driver/build-pappl-deps.sh      # OpenSSL と PAPPL を arm64 / x86_64 の両方でビルド
 driver/build-pappl.sh           # build/deps を自動で見つけてユニバーサルにする
-driver/build-pkg.sh 4.0         # パッケージに同梱(署名・公証も同じ手順)
+driver/build-pkg.sh 4.0.1         # パッケージに同梱(署名・公証も同じ手順)
 ```
 
 **PAPPL は TLS に OpenSSL か GnuTLS を要求します**（macOS の Security.framework は使えません）。

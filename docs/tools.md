@@ -131,7 +131,7 @@ python3 tools/make_icon.py icon.png             # 512px を1枚だけ(確認用)
 
 ```bash
 xcrun notarytool store-credentials mi700 --apple-id <Apple ID> --team-id <Team ID>
-MI700_NOTARY=mi700 ./driver/build-pkg.sh 4.0
+MI700_NOTARY=mi700 ./driver/build-pkg.sh 4.0.1
 ```
 
 フィルタを Hardened Runtime 付きで署名 → pkg を署名 → 公証 → `stapler staple` まで行います。

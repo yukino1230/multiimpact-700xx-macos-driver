@@ -3,7 +3,7 @@
 *[← back to the README](../README.en.md)　/　日本語: [airprint.md](airprint.md)*
 
 Run the printer as an AirPrint (IPP Everywhere) service and **iPhones, iPads and other Macs** can
-print to it. There are two ways to do that, both included in the v4.0 package.
+print to it. There are two ways to do that, both included in the v4.0.1 package.
 
 | | What it is | When |
 |---|---|---|
@@ -51,7 +51,7 @@ driver/build-pappl.sh pappl-1.4.12
 # For a universal build for distribution, do this first. 30-60 minutes, once
 driver/build-pappl-deps.sh      # builds OpenSSL and PAPPL for both arm64 and x86_64
 driver/build-pappl.sh           # finds build/deps automatically and goes universal
-driver/build-pkg.sh 4.0         # bundles it in the package (signing and notarization as usual)
+driver/build-pkg.sh 4.0.1         # bundles it in the package (signing and notarization as usual)
 ```
 
 **PAPPL requires OpenSSL or GnuTLS for TLS** (the macOS Security.framework is not an option).

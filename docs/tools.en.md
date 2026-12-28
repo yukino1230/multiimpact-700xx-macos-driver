@@ -136,7 +136,7 @@ To notarize as well, store the `notarytool` credentials in the keychain once:
 
 ```bash
 xcrun notarytool store-credentials mi700 --apple-id <Apple ID> --team-id <Team ID>
-MI700_NOTARY=mi700 ./driver/build-pkg.sh 4.0
+MI700_NOTARY=mi700 ./driver/build-pkg.sh 4.0.1
 ```
 
 That signs the filter with the Hardened Runtime, signs the pkg, notarizes it and runs
