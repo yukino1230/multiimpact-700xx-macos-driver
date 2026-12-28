@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>body{font:13px -apple-system,sans-serif;margin:0;line-height:1.7}
+h2{font-size:14px;margin:14px 0 6px}
+table{border-collapse:collapse;margin:4px 0}td{padding:1px 14px 1px 0;vertical-align:top}
+code{font:11px ui-monospace,monospace;background:#0001;padding:1px 4px;border-radius:3px}</style>
+</head><body>
+<p>NEC MultiImpact 700XX シリーズ（ドットインパクトプリンタ）を、macOS から
+使えるようにします。連続紙・複写伝票・単票のいずれにも対応します。</p>
+
+<h2>入るもの</h2>
+<table>
+<tr><td><code>/usr/local/libexec/cups/filter/</code></td><td>印刷データを変換する CUPS フィルタ</td></tr>
+<tr><td><code>/usr/local/bin/mi700setup</code></td><td>プリンタを登録する</td></tr>
+<tr><td><code>/usr/local/bin/mi700app</code></td><td>AirPrint 対応の常駐（任意）</td></tr>
+<tr><td><code>/usr/local/share/mi700/</code></td><td>PPD・用紙定義・アイコン</td></tr>
+</table>
+
+<h2>インストール後にすること</h2>
+<p>プリンタの登録は自動では行いません。インストールが終わったら、
+プリンタの IP アドレスを調べて次を実行してください。</p>
+<p><code>sudo mi700setup &lt;プリンタのIP&gt; [キュー名]</code></p>
+<p>用紙の種類や給紙口は、登録後に印刷ダイアログから選べます。</p>
+
+<h2>ご注意</h2>
+<p>これは NEC 製の製品ではありません。公式ドライバが macOS 向けに提供されて
+いないため、通信内容を実機で調べて作られた非公式のものです。</p>
+</body></html>

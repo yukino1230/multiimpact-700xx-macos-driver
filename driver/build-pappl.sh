@@ -13,6 +13,10 @@
 # を実行する。OpenSSL と PAPPL を両アーキテクチャでビルドして build/deps に置き、
 # このスクリプトがそれを自動で見つけてユニバーサルの実行ファイルを作る。
 set -eu
+
+# 配布物なので、ビルドした Mac の OS が下限にならないようにする。指定しないと
+# minos がビルド環境の版になり、それ未満の Mac では動かないものが出来上がる
+export MACOSX_DEPLOYMENT_TARGET="${MI700_DEPLOY:-11.0}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DEPS="$HERE/../build/deps"
 # 配布用のユニバーサル部品があればそれを使う(driver/build-pappl-deps.sh が作る)

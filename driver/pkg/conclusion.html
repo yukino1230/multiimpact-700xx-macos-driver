@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>body{font:13px -apple-system,sans-serif;margin:0;line-height:1.7}
+h2{font-size:14px;margin:14px 0 6px}
+code{font:11px ui-monospace,monospace;background:#0001;padding:1px 4px;border-radius:3px}</style>
+</head><body>
+<p>ドライバが入りました。<b>続けてプリンタの登録が必要です。</b></p>
+
+<h2>プリンタを登録する</h2>
+<p>ターミナルで次を実行してください。IP アドレスはプリンタの設定メニューで確認できます。</p>
+<p><code>sudo mi700setup &lt;プリンタのIP&gt; [キュー名]</code></p>
+
+<h2>用紙と給紙口を決める</h2>
+<p>登録したあと、印刷ダイアログの「給紙」「用紙」で選びます。
+よく使う組み合わせは既定値にしておけます。</p>
+<p><code>sudo mi700default -p &lt;キュー名&gt; 給紙=リアトラクタ 用紙=Cont10x45</code></p>
+
+<h2>消すとき</h2>
+<p><code>sudo mi700setup --remove &lt;キュー名&gt;</code></p>
+</body></html>

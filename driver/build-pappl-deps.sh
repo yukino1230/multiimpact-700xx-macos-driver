@@ -13,6 +13,10 @@
 #
 # 30〜60分かかる。1回やれば済む。
 set -euo pipefail
+
+# 配布物なので、ビルドした Mac の OS が下限にならないようにする。指定しないと
+# minos がビルド環境の版になり、それ未満の Mac では動かないものが出来上がる
+export MACOSX_DEPLOYMENT_TARGET="${MI700_DEPLOY:-11.0}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BUILD="$HERE/../build"
 DEPS="$BUILD/deps"
@@ -69,7 +73,7 @@ fi
 ( cd "$P"
   PKG_CONFIG_PATH="$UNI/lib/pkgconfig" \
   CFLAGS="-arch arm64 -arch x86_64" LDFLAGS="-arch arm64 -arch x86_64" \
-    ./configure --disable-shared --disable-libjpeg --disable-libpng --with-tls=openssl >/dev/null
+    ./configure --disable-shared --disable-libjpeg --disable-libpng --with-tls=openssl --disable-libusb >/dev/null
   make -j"$JOBS" -C pappl libpappl.a >/dev/null )
 lipo -archs "$P/pappl/libpappl.a"
 

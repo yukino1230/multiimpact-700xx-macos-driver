@@ -7,6 +7,10 @@
 #   MI700_NOTARY=<notarytool のプロファイル名>   公証まで行う
 #   MI700_SIGN_APP= / MI700_SIGN_PKG=            証明書を明示する(既定は自動検出)
 set -euo pipefail
+
+# 配布物なので、ビルドした Mac の OS が下限にならないようにする。指定しないと
+# minos がビルド環境の版になり、それ未満の Mac では動かないものが出来上がる
+export MACOSX_DEPLOYMENT_TARGET="${MI700_DEPLOY:-11.0}"
 VER="${1:-1.1}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 BUILD=~/Developer/mi700/build
@@ -105,10 +109,37 @@ chmod 755 "$BUILD/scripts/postinstall"
 
 echo "==> パッケージを作成"
 PKG="$BUILD/mi700-$VER.pkg"
+COMP="$BUILD/component"                         # productbuild に渡す中身
+rm -rf "$COMP"; mkdir -p "$COMP"
 pkgbuild --root "$ROOT" --scripts "$BUILD/scripts" \
          --identifier jp.yukino.mi700 --version "$VER" \
          --ownership recommended --install-location / \
-         "$PKG"
+         "$COMP/mi700.pkg" >/dev/null
+
+# pkgbuild だけだと題名も説明も出ない素のパッケージになる。productbuild で
+# インストーラの画面を付け、動作条件(macOS 11 以降)も宣言する
+RES="$BUILD/resources"
+rm -rf "$RES"; mkdir -p "$RES"
+cp "$HERE/pkg/welcome.html" "$HERE/pkg/conclusion.html" "$RES/"
+cp "$HERE/../LICENSE" "$RES/license.txt"
+cat > "$BUILD/distribution.xml" <<EOX
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>NEC MultiImpact 700XX ドライバ</title>
+  <welcome file="welcome.html" mime-type="text/html"/>
+  <license file="license.txt" mime-type="text/plain"/>
+  <conclusion file="conclusion.html" mime-type="text/html"/>
+  <options customize="never" require-scripts="true" hostArchitectures="arm64,x86_64"/>
+  <volume-check><allowed-os-versions><os-version min="$MACOSX_DEPLOYMENT_TARGET"/></allowed-os-versions></volume-check>
+  <domains enable_localSystem="true" enable_anywhere="false" enable_currentUserHome="false"/>
+  <choices-outline><line choice="default"/></choices-outline>
+  <choice id="default" visible="false"><pkg-ref id="jp.yukino.mi700"/></choice>
+  <pkg-ref id="jp.yukino.mi700" version="$VER">mi700.pkg</pkg-ref>
+</installer-gui-script>
+EOX
+productbuild --distribution "$BUILD/distribution.xml" \
+             --package-path "$COMP" --resources "$RES" \
+             "$PKG"
 
 if [ -n "$SIGN_PKG" ]; then
   echo "==> パッケージに署名: $SIGN_PKG"
