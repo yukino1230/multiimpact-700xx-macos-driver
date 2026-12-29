@@ -262,6 +262,41 @@ code the implementation emits** (2026-09-16). No discrepancies. Even the facts f
   after changing paper
 - Whether it works on other 201PL printers
 
+## The printer's own menu (function select)
+
+These are set in the printer's menu mode, under "function select". **Setting
+`2.0 print function select state` to "do" prints the current settings as a list.**
+The driver cannot touch any of them, so some behaviour makes no sense without knowing
+this menu exists.
+
+| No. | Item | Choices (【】 = default) |
+|---|---|---|
+| 2.1 | Paper thickness adjustment | **【auto】** 1-12 |
+| 2.2 | Print pressure fine adjustment | -6 to -1 **【0】** +1 to +3 |
+| 2.3 | Print position fine adjustment | -1.3 / -0.8 / -0.4 / **【0mm】** / +0.4 / +0.8 / +1.3mm |
+| 2.4-2.12 | Form setting 1 | page length **66 lines** / left margin **0** / right margin **136** / feed position (continuous front/rear, cut sheet, postcard) / cut-sheet position correction / clear form |
+| 2.13-2.21 | Form setting 2 | same |
+| 2.22-2.30 | Form setting 3 | same |
+| 2.31-2.39 | Form setting 4 | same |
+| 2.40 | Quiet printing | **【OFF】** ON |
+| 2.41 | Reduced printing | **【none】** 2/3 left / 2/3 centre / 4/5 left / 4/5 centre |
+| 2.42 | Typeface | **【Mincho】** Gothic |
+
+Feed position choices are 0in / 1-8in / 1-6in / 6.03mm / 1-4in / 1-3in / 1-2in / 1in
+(continuous paper and cut sheets default to **1in**, postcards to **9.7mm**, and
+cut-sheet position correction to **11.5mm**).
+
+### What matters when using the driver
+
+- **2.41 reduced printing**: anything other than "none" **shifts everything away from the
+  coordinates the driver sends.** Leave it alone
+- **2.1 paper thickness** and **2.2 print pressure** control how dark the print is. Start
+  here if it looks faint. On cut sheets, setting a thin value instead of auto may help
+  (not verified)
+- **2.3 print position fine adjustment** is the printer's own position correction. Why this
+  driver has no software equivalent is under "Design decisions"
+- **2.42 typeface** has no effect on this driver's output, which is sent as raster
+
 ## Design decisions
 
 - **No software position compensation.** Aligning continuous paper is properly done by physically
