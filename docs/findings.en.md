@@ -264,32 +264,40 @@ code the implementation emits** (2026-09-16). No discrepancies. Even the facts f
 
 ## The printer's own menu (function select)
 
-These are set in the printer's menu mode, under "function select". **Setting
-`2.0 print function select state` to "do" prints the current settings as a list.**
-The driver cannot touch any of them, so some behaviour makes no sense without knowing
-this menu exists.
+These are set in the printer's menu mode, under "function select" (機能選択). **Setting
+`2.0 機能選択状態印刷` (print function select state) to `する` (do) prints the current
+settings as a list.** The driver cannot touch any of them, so some behaviour makes no sense
+without knowing this menu exists.
 
-| No. | Item | Choices (【】 = default) |
+**The printer's menu and its printout are Japanese only**, so the original wording is given
+below next to each translation — that is what you will see on the paper.
+
+| No. | Item — as printed / meaning | Choices (【】 = default) |
 |---|---|---|
-| 2.1 | Paper thickness adjustment | **【auto】** 1-12 |
-| 2.2 | Print pressure fine adjustment | -6 to -1 **【0】** +1 to +3 |
-| 2.3 | Print position fine adjustment | -1.3 / -0.8 / -0.4 / **【0mm】** / +0.4 / +0.8 / +1.3mm |
-| 2.4-2.12 | Form setting 1 | page length **66 lines** / left margin **0** / right margin **136** / feed position (continuous front/rear, cut sheet, postcard) / cut-sheet position correction / clear form |
-| 2.13-2.21 | Form setting 2 | same |
-| 2.22-2.30 | Form setting 3 | same |
-| 2.31-2.39 | Form setting 4 | same |
-| 2.40 | Quiet printing | **【OFF】** ON |
-| 2.41 | Reduced printing | **【none】** 2/3 left / 2/3 centre / 4/5 left / 4/5 centre |
-| 2.42 | Typeface | **【Mincho】** Gothic |
+| 2.1 | 用紙厚調整の設定<br>Paper thickness adjustment | **【オート** auto**】** 1-12 |
+| 2.2 | 印刷圧の微調整<br>Print pressure fine adjustment | -6 to -1 **【0】** +1 to +3 |
+| 2.3 | 印刷位置の微調整<br>Print position fine adjustment | -1.3 / -0.8 / -0.4 / **【0mm】** / +0.4 / +0.8 / +1.3mm |
+| 2.4-2.12 | 書式設定-1<br>Form setting 1 | 用紙長 page length **66行** / レフトマージン幅 left margin **0桁** / ライトマージン幅 right margin **136桁** / 吸入位置 feed position / カット紙位置補正 cut-sheet position correction / 書式クリア clear form |
+| 2.13-2.21 | 書式設定-2<br>Form setting 2 | same |
+| 2.22-2.30 | 書式設定-3<br>Form setting 3 | same |
+| 2.31-2.39 | 書式設定-4<br>Form setting 4 | same |
+| 2.40 | クワイエット印刷<br>Quiet printing | **【OFF】** ON |
+| 2.41 | 縮小印刷の選択<br>Reduced printing | **【縮小なし** none**】** 2/3縮小レフト 2/3 left / 2/3縮小センタ 2/3 centre / 4/5縮小レフト 4/5 left / 4/5縮小センタ 4/5 centre |
+| 2.42 | 書体選択<br>Typeface | **【明朝体** Mincho**】** ゴシック体 Gothic |
 
-Feed position choices are 0in / 1-8in / 1-6in / 6.03mm / 1-4in / 1-3in / 1-2in / 1in
-(continuous paper and cut sheets default to **1in**, postcards to **9.7mm**, and
-cut-sheet position correction to **11.5mm**).
+The feed position (吸入位置) rows come in four flavours: 連続紙・前 continuous paper front,
+連続紙・後 continuous paper rear, カット紙 cut sheet, and はがき postcard. Their choices are
+0インチ / 1-8インチ / 1-6インチ / 6.03mm / 1-4インチ / 1-3インチ / 1-2インチ / 1インチ
+(インチ = inch). Continuous paper and cut sheets default to **1インチ**, postcards to
+**9.7mm**, and cut-sheet position correction to **11.5mm**.
+
+Other words that appear in the printout: **しない** = do not, **する** = do, **桁** = columns,
+**行** = lines.
 
 ### What matters when using the driver
 
-- **2.41 reduced printing**: anything other than "none" **shifts everything away from the
-  coordinates the driver sends.** Leave it alone
+- **2.41 縮小印刷の選択 (reduced printing)**: anything other than 縮小なし (none) **shifts
+  everything away from the coordinates the driver sends.** Leave it alone
 - **2.1 paper thickness** and **2.2 print pressure** control how dark the print is. Start
   here if it looks faint. On cut sheets, setting a thin value instead of auto may help
   (not verified). But **if the number of plies varies between the forms you use, auto is the
