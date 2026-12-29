@@ -10,7 +10,7 @@ NEC は本機の macOS 用ドライバを提供していないため、201PL（P
 > NEC ships no macOS driver for this printer; this one speaks 201PL (PC-PR201) directly.
 
 **現在の版は [v4.0.1](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases/tag/v4.0.1)**（署名・公証済みの pkg を [Releases](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases) で配布しています）。
-**v4.0 は macOS 27 以上でしか動きませんでした**（対象バージョンを指定しておらず、ビルドした Mac の OS が下限になっていた）。v4.0.1 で macOS 11 以降に直しましたが、**この修正版での実機印刷はまだ確認していません**（検証機は 4.0-beta2 のままのため）。
+**v4.0 は macOS 27 以上でしか動きませんでした**（対象バージョンを指定しておらず、ビルドした Mac の OS が下限になっていた）。v4.0.1 で macOS 11 以降に直し、**この版での実機印刷を確認しました**（2026-12-30、A4 単票）。
 **iPhone / iPad とドライバなしの Mac からも印刷できます。** PPD を使わずに AirPrint のプリンタとして
 常駐させる経路として、[PAPPL](https://www.msweet.org/pappl/) で書いたプリンタアプリケーション
 （給紙口や用紙名が日本語で出ます）を同梱しています。

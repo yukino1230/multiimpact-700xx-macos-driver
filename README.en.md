@@ -9,8 +9,8 @@ You print from the ordinary print dialog of any app.
 **The current release is [v4.0.1](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases/tag/v4.0.1)**
 (signed and notarized packages are on the [Releases](https://github.com/yukino1230/multiimpact-700xx-macos-driver/releases) page).
 **v4.0 only ran on macOS 27 or later** — no deployment target was set, so the build machine's OS became the
-minimum. v4.0.1 fixes that (macOS 11+), but **printing has not been verified on hardware with this build**
-(the test machine still runs 4.0-beta2).
+minimum. v4.0.1 fixes that (macOS 11+), and **printing has been verified on hardware with this build**
+(2026-12-30, A4 cut sheets).
 **It prints from iPhone / iPad and driverless Macs too**: it can run the printer as an AirPrint service
 without a PPD, using a bundled Printer Application written with
 [PAPPL](https://www.msweet.org/pappl/) (paper sources and media names show up in Japanese). See
