@@ -127,6 +127,19 @@ python3 tools/make_icon.py --all driver/icons   # regenerate the three PNGs and 
 python3 tools/make_icon.py icon.png             # just a 512px preview
 ```
 
+### Does the icon follow an upgrade?
+
+**Yes, because the PPD is ours: re-run `mi700setup` and it is replaced.** The PPD's
+`*APPrinterIconPath` points at `/usr/local/share/mi700/MI700XX.icns` as a fixed path, and
+`mi700setup` rewrites the whole PPD with `lpadmin -P`.
+
+Queues built by CUPS's `everywhere` do not work that way. macOS fetches `printer-icons`,
+converts them to `/Library/Printers/Icons/<UUID>.icns` and writes that path into the PPD, so
+**upgrading and re-running `lpadmin -m everywhere` did not pick up the new icon** (confirmed on
+the sister project for the [Craft ROBO](https://github.com/yukino1230/craft-robo-cc200-macos),
+where the queue has to be deleted and added again). It is one of the advantages of shipping
+your own PPD.
+
 ## Signing and notarization (for redistribution)
 
 `build-pkg.sh` **signs automatically if a Developer ID certificate is present**. Without one it just

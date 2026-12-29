@@ -122,6 +122,18 @@ python3 tools/make_icon.py --all driver/icons   # PNG 3枚と .icns を作り直
 python3 tools/make_icon.py icon.png             # 512px を1枚だけ(確認用)
 ```
 
+### 版を上げたときにアイコンが追従するか
+
+**自前の PPD を渡しているので、`mi700setup` をやり直せば入れ替わります。**PPD の
+`*APPrinterIconPath` は `/usr/local/share/mi700/MI700XX.icns` を固定で指していて、
+`mi700setup` は `lpadmin -P` で PPD ごと書き直すためです。
+
+CUPS の `everywhere` で作るキューはこうなりません。macOS が `printer-icons` を取ってきて
+`/Library/Printers/Icons/<UUID>.icns` に変換し、PPD にそのパスを書き込む作りなので、
+**版を上げて `lpadmin -m everywhere` をやり直しても追従しませんでした**（姉妹プロジェクトの
+[Craft ROBO 側](https://github.com/yukino1230/craft-robo-cc200-macos)で確認。あちらは
+キューを削除して追加し直す必要があります）。自前の PPD を持っている利点のひとつです。
+
 ## 署名と公証（配布する人向け）
 
 `build-pkg.sh` は **Developer ID 証明書があれば自動で署名します**。無ければ未署名のまま
