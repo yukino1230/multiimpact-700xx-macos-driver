@@ -292,7 +292,8 @@ cut-sheet position correction to **11.5mm**).
   coordinates the driver sends.** Leave it alone
 - **2.1 paper thickness** and **2.2 print pressure** control how dark the print is. Start
   here if it looks faint. On cut sheets, setting a thin value instead of auto may help
-  (not verified)
+  (not verified). But **if the number of plies varies between the forms you use, auto is the
+  practical choice** — a fixed value has to be changed for every form
 - **2.3 print position fine adjustment** is the printer's own position correction. Why this
   driver has no software equivalent is under "Design decisions"
 - **2.42 typeface** has no effect on this driver's output, which is sent as raster
